@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Hi, I’m <span class="name">Sami Ur Rehman</span></h1>
+        <h2>Web Developer & Python Programmer</h2>
+        <p>I create and sell professional Flask and Django websites for businesses.</p>
+        <a href="{{ url_for('projects') }}" class="btn">View My Work</a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline">Contact Me</a>
+    </div>
+</section>
+{% endblock %}

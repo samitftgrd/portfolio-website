@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="contact-section">
+    <div class="container">
+        <h1>Contact Me</h1>
+        <p>Have a project in mind or want to collaborate? Get in touch with me using the form below or through my direct contacts.</p>
+
+        <form action="{{ url_for('contact') }}" method="POST" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="phone" placeholder="Your Phone Number">
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <div class="direct-contact">
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/923141906748" target="_blank">03141906748</a></p>
+            <p><strong>Email:</strong> <a href="mailto:samiurrehman1419@gmail.com">samiurrehman1419@gmail.com</a></p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+</section>
+{% endblock %}
